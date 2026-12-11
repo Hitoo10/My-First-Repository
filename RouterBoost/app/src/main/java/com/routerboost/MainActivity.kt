@@ -18,7 +18,6 @@ import android.widget.TextView
 import android.graphics.Color
 import android.graphics.Typeface
 import android.location.LocationManager
-import androidx.core.app.ActivityCompat
 import java.net.HttpURLConnection
 import java.net.InetAddress
 import java.net.URL
@@ -38,8 +37,8 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         buildUi()
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), fineLocationRequest)
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), fineLocationRequest)
         } else {
             showWifiInfo()
         }

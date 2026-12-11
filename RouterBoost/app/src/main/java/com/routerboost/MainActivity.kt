@@ -3,6 +3,7 @@ package com.routerboost
 import android.Manifest
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -68,6 +69,12 @@ class MainActivity : Activity() {
             setBackgroundColor(Color.rgb(28, 105, 185))
             setOnClickListener { runDiagnostics() }
         }
+        val wifiSettingsButton = Button(this).apply {
+            text = "فتح إعدادات Wi-Fi"
+            setOnClickListener {
+                startActivity(Intent(android.provider.Settings.ACTION_WIFI_SETTINGS))
+            }
+        }
         output = TextView(this).apply {
             textSize = 14f
             setTextColor(Color.rgb(225, 235, 250))
@@ -80,13 +87,14 @@ class MainActivity : Activity() {
         root.addView(title)
         root.addView(subtitle)
         root.addView(runButton)
+        root.addView(wifiSettingsButton)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f).apply { topMargin = 18 })
         setContentView(root)
         showWifiInfo()
     }
 
     private fun hasLocationPermission() =
-        ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
     private fun showWifiInfo() {
         val wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
